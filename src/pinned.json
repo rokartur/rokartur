@@ -15,7 +15,7 @@
   },
   {
     "name": "vsrustium",
-    "description": "Native Rust and GPUI port of Visual Studio Code",
+    "description": "VS Code, rebuilt in Rust. No AI. No Account.",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
     "stars": 3
