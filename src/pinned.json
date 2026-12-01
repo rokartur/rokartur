@@ -18,6 +18,13 @@
     "description": "VS Code, rebuilt in Rust. No AI. No Account.",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
+    "stars": 150
+  },
+  {
+    "name": "agent",
+    "description": "simple af possible coding harness",
+    "url": "https://github.com/rokartur/agent",
+    "homepage": "https://agent.rokartur.com",
     "stars": 3
   }
 ]
