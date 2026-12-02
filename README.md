@@ -5,6 +5,7 @@ checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I gues
 #### apps
 - [BetterAudio](https://betteraudio.pro/) - The best free alternative to SoundSource
 - [BetterCmdTab](https://bettercmdtab.app/) - A replacement for the native ⌘Tab that doesn't suck
+- [vsrustium](https://github.com/rokartur/vsrustium) - VS Code, rebuilt in Rust
 
 #### tools
 - [agent](https://github.com/rokartur/agent) - fast, simple, and efficient coding harness for your AI
