@@ -11,14 +11,14 @@
     "description": "Free, open-source ⌘Tab window switcher for macOS",
     "url": "https://github.com/rokartur/BetterCmdTab",
     "homepage": "https://bettercmdtab.app",
-    "stars": 907
+    "stars": 908
   },
   {
     "name": "vsrustium",
     "description": "VS Code, rebuilt in Rust.",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
-    "stars": 532
+    "stars": 666
   },
   {
     "name": "agent",
