@@ -15,10 +15,10 @@
   },
   {
     "name": "vsrustium",
-    "description": "VS Code, rebuilt in Rust. No AI. No Account.",
+    "description": "VS Code, rebuilt in Rust.",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
-    "stars": 150
+    "stars": 326
   },
   {
     "name": "agent",
