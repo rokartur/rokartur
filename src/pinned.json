@@ -14,11 +14,11 @@
     "stars": 912
   },
   {
-    "name": "vsrustium",
+    "name": "vscrs",
     "description": "VS Code, rebuilt in Rust",
-    "url": "https://github.com/rokartur/vsrustium",
+    "url": "https://github.com/rokartur/vscrs",
     "homepage": null,
-    "stars": 857
+    "stars": 918
   },
   {
     "name": "agent",
