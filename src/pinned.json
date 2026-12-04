@@ -11,20 +11,20 @@
     "description": "Free, open-source ⌘Tab window switcher for macOS",
     "url": "https://github.com/rokartur/BetterCmdTab",
     "homepage": "https://bettercmdtab.app",
-    "stars": 912
+    "stars": 915
   },
   {
     "name": "vscrs",
     "description": "VS Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/vscrs",
     "homepage": null,
-    "stars": 918
+    "stars": 956
   },
   {
     "name": "agent",
     "description": "simple af possible coding harness",
     "url": "https://github.com/rokartur/agent",
     "homepage": "https://agent.rokartur.com",
-    "stars": 5
+    "stars": 6
   }
 ]
