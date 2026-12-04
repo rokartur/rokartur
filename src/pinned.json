@@ -18,7 +18,7 @@
     "description": "VS Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/vscrs",
     "homepage": null,
-    "stars": 956
+    "stars": 1006
   },
   {
     "name": "agent",
