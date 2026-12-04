@@ -1,24 +1,24 @@
 [
   {
-    "name": "BetterAudio",
-    "description": "Master your Mac’s audio",
-    "url": "https://github.com/rokartur/BetterAudio",
-    "homepage": "https://betteraudio.pro",
-    "stars": 497
+    "name": "vsrustium",
+    "description": "Visual Studio Code, rebuilt in Rust",
+    "url": "https://github.com/rokartur/vsrustium",
+    "homepage": null,
+    "stars": 1050
   },
   {
     "name": "BetterCmdTab",
     "description": "Free, open-source ⌘Tab window switcher for macOS",
     "url": "https://github.com/rokartur/BetterCmdTab",
     "homepage": "https://bettercmdtab.app",
-    "stars": 915
+    "stars": 917
   },
   {
-    "name": "vscrs",
-    "description": "VS Code, rebuilt in Rust",
-    "url": "https://github.com/rokartur/vscrs",
-    "homepage": null,
-    "stars": 1006
+    "name": "BetterAudio",
+    "description": "Master your Mac’s audio",
+    "url": "https://github.com/rokartur/BetterAudio",
+    "homepage": "https://betteraudio.pro",
+    "stars": 497
   },
   {
     "name": "agent",
