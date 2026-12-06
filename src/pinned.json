@@ -4,7 +4,7 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
-    "stars": 1289
+    "stars": 1311
   },
   {
     "name": "BetterCmdTab",
@@ -25,6 +25,6 @@
     "description": "simple af possible coding harness",
     "url": "https://github.com/rokartur/agent",
     "homepage": "https://agent.rokartur.com",
-    "stars": 6
+    "stars": 7
   }
 ]
