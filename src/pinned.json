@@ -4,14 +4,14 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
-    "stars": 1415
+    "stars": 1424
   },
   {
     "name": "BetterCmdTab",
     "description": "Free, open-source ⌘Tab window switcher for macOS",
     "url": "https://github.com/rokartur/BetterCmdTab",
     "homepage": "https://bettercmdtab.app",
-    "stars": 924
+    "stars": 926
   },
   {
     "name": "agent",
