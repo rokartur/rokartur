@@ -4,7 +4,7 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
-    "stars": 1424
+    "stars": 1439
   },
   {
     "name": "BetterCmdTab",
@@ -25,6 +25,6 @@
     "description": "Master your Mac’s audio",
     "url": "https://github.com/rokartur/BetterAudio",
     "homepage": "https://betteraudio.pro",
-    "stars": 497
+    "stars": 498
   }
 ]
