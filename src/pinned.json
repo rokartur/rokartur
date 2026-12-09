@@ -4,7 +4,7 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/vsrustium",
     "homepage": null,
-    "stars": 1469
+    "stars": 1476
   },
   {
     "name": "BetterCmdTab",
