@@ -1,10 +1,10 @@
 [
   {
-    "name": "vsrustium",
+    "name": "rscode",
     "description": "Visual Studio Code, rebuilt in Rust",
-    "url": "https://github.com/rokartur/vsrustium",
+    "url": "https://github.com/rokartur/rscode",
     "homepage": null,
-    "stars": 1611
+    "stars": 1644
   },
   {
     "name": "BetterCmdTab",
