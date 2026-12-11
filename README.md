@@ -3,7 +3,7 @@ learning new technologies (hate nextjs)
 checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I guess](https://rokartur.com/)
 
 #### apps
-- [VSRustium](https://github.com/rokartur/vsrustium) - Visual Studio Code but rebuilt in Rust
+- [RSCode](https://github.com/rokartur/rscode) - Visual Studio Code but rebuilt in Rust
 - [BetterAudio](https://betteraudio.pro/) - The best free alternative to SoundSource
 - [BetterCmdTab](https://bettercmdtab.app/) - A replacement for the native ⌘Tab that doesn't suck
 
