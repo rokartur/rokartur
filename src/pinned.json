@@ -4,7 +4,7 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/rscode",
     "homepage": null,
-    "stars": 1702
+    "stars": 1757
   },
   {
     "name": "BetterCmdTab",
@@ -32,6 +32,6 @@
     "description": "Local merge queue for parallel coding agents",
     "url": "https://github.com/rokartur/git-runway",
     "homepage": null,
-    "stars": 1
+    "stars": 2
   }
 ]
