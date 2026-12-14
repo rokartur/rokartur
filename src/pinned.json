@@ -4,28 +4,28 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/rscode",
     "homepage": "rscode.app",
-    "stars": 4731
+    "stars": 5618
   },
   {
     "name": "BetterCmdTab",
     "description": "Free, open-source ⌘Tab window switcher for macOS",
     "url": "https://github.com/rokartur/BetterCmdTab",
     "homepage": "https://bettercmdtab.app",
-    "stars": 940
+    "stars": 941
   },
   {
     "name": "agent",
     "description": "simple af possible coding harness",
     "url": "https://github.com/rokartur/agent",
     "homepage": "https://agent.rokartur.com",
-    "stars": 10
+    "stars": 11
   },
   {
     "name": "BetterAudio",
     "description": "Master your Mac’s audio",
     "url": "https://github.com/rokartur/BetterAudio",
     "homepage": "https://betteraudio.pro",
-    "stars": 502
+    "stars": 503
   },
   {
     "name": "git-runway",
