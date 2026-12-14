@@ -4,21 +4,21 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/rscode",
     "homepage": "rscode.app",
-    "stars": 6523
+    "stars": 7705
   },
   {
     "name": "BetterCmdTab",
     "description": "Free, open-source ⌘Tab window switcher for macOS",
     "url": "https://github.com/rokartur/BetterCmdTab",
     "homepage": "https://bettercmdtab.app",
-    "stars": 946
+    "stars": 948
   },
   {
     "name": "agent",
     "description": "simple af possible coding harness",
     "url": "https://github.com/rokartur/agent",
     "homepage": "https://agent.rokartur.com",
-    "stars": 12
+    "stars": 14
   },
   {
     "name": "BetterAudio",
@@ -32,6 +32,13 @@
     "description": "Local merge queue for parallel coding agents",
     "url": "https://github.com/rokartur/git-runway",
     "homepage": null,
-    "stars": 3
+    "stars": 4
+  },
+  {
+    "name": "usagefleet",
+    "description": "",
+    "url": "https://github.com/rokartur/usagefleet",
+    "homepage": null,
+    "stars": 5
   }
 ]
