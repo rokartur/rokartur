@@ -4,7 +4,7 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/rscode",
     "homepage": "rscode.app",
-    "stars": 10824
+    "stars": 11062
   },
   {
     "name": "BetterCmdTab",
