@@ -8,7 +8,7 @@ checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I gues
 - [BetterCmdTab](https://bettercmdtab.app/) - a ⌘Tab replacement with search, live window previews, browser tabs, and tiling
 
 #### tools
-- [agent](https://github.com/rokartur/agent) - a coding agent in one Rust binary. signs in with the subscription you already pay for, and rewind puts the files back too
+- [agent](https://github.com/rokartur/agent) - better and simple af possible coding harness
 - [git-runway](https://github.com/rokartur/git-runway) - a local merge queue for parallel coding agents. only passing work reaches main
 - [usagefleet](https://github.com/rokartur/usagefleet) - proxy for multiple claude/gpt/grok subs and collector and divider between people
 - [complete-filters](https://github.com/rokartur/complete-filters) - f**k ads
