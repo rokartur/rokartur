@@ -1,6 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
+// GitHub lets a homepage be a bare host (`rscode.app`). A link needs a protocol.
+function normalizeHomepage(homepage) {
+  if (homepage == null || homepage === "") return homepage;
+  if (/^[a-z][a-z\d+.-]*:/i.test(homepage)) return homepage;
+  if (homepage.startsWith("//")) return `https:${homepage}`;
+  return `https://${homepage}`;
+}
+
 const query = `{user(login:"rokartur"){
   contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}
   pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name description url homepageUrl stargazerCount}}}
@@ -16,7 +24,7 @@ const pinned = user.pinnedItems.nodes.map((repo) => ({
   name: repo.name,
   description: repo.description ?? "",
   url: repo.url,
-  homepage: repo.homepageUrl || null,
+  homepage: normalizeHomepage(repo.homepageUrl) || null,
   stars: repo.stargazerCount,
 }));
 writeFileSync(

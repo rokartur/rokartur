@@ -88,6 +88,14 @@ export function App() {
   );
 }
 
+// Same rule as scripts/github-data.mjs: a bare host is not a usable link.
+function homepageHref(homepage: string | null) {
+  if (!homepage) return null;
+  if (/^[a-z][a-z\d+.-]*:/i.test(homepage)) return homepage;
+  if (homepage.startsWith("//")) return `https:${homepage}`;
+  return `https://${homepage}`;
+}
+
 function ProjectList() {
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -127,24 +135,31 @@ function ProjectList() {
                 <span className="font-mono text-xs tabular-nums">{project.stars}</span>
                 <GitHubIcon />
               </motion.a>
-              {project.homepage && (
-                <motion.a
-                  href={project.homepage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.name} website`}
-                  className="group inline-flex size-7 items-center justify-center rounded-lg bg-muted transition-colors hover:bg-muted/70"
-                  whileTap={PRESS}
-                  onPointerDown={playPress}
-                >
-                  <ArrowIcon />
-                </motion.a>
-              )}
+              <HomepageLink name={project.name} homepage={project.homepage} />
             </div>
           </li>
         ))}
       </ul>
     </LayoutGroup>
+  );
+}
+
+function HomepageLink({ name, homepage }: { name: string; homepage: string | null }) {
+  const href = homepageHref(homepage);
+  if (!href) return null;
+
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} website`}
+      className="group inline-flex size-7 items-center justify-center rounded-lg bg-muted transition-colors hover:bg-muted/70"
+      whileTap={PRESS}
+      onPointerDown={playPress}
+    >
+      <ArrowIcon />
+    </motion.a>
   );
 }
 
