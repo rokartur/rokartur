@@ -4,7 +4,7 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/rscode",
     "homepage": "https://rscode.app",
-    "stars": 13986
+    "stars": 14097
   },
   {
     "name": "BetterCmdTab",
@@ -18,7 +18,7 @@
     "description": "simple af possible coding harness",
     "url": "https://github.com/rokartur/agent",
     "homepage": "https://agent.rokartur.com",
-    "stars": 26
+    "stars": 27
   },
   {
     "name": "BetterAudio",
