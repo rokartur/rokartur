@@ -11,7 +11,6 @@ checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I gues
 - [agent](https://github.com/rokartur/agent) - better and simple af possible coding harness
 - [git-runway](https://github.com/rokartur/git-runway) - a local merge queue for parallel coding agents. only passing work reaches main
 - [usagefleet](https://github.com/rokartur/usagefleet) - proxy for multiple claude/gpt/grok subs and collector and divider between people
-- [complete-filters](https://github.com/rokartur/complete-filters) - f**k ads
 - [dockwatch](https://github.com/rokartur/dockwatch) - better lazydocker alternative
 - [cleaner](https://github.com/rokartur/cleaner) - good uninstaller in TUI for macos and linux
 - [xcstrings-editor](https://github.com/rokartur/xcstrings-editor) - a web editor for `.xcstrings` files, with optional local translation through Ollama
