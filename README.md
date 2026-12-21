@@ -7,6 +7,12 @@ checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I gues
 - [BetterAudio](https://betteraudio.pro/) - per-app volume, EQ, and device routing for macOS
 - [BetterCmdTab](https://bettercmdtab.app/) - a ⌘Tab replacement with search, live window previews, browser tabs, and tiling
 
+#### packages/libraries
+- [BetterPermissions](https://github.com/rokartur/BetterPermissions) - request macOS permissions and watch for changes in Swift
+- [BetterSettings](https://github.com/rokartur/BetterSettings) - searchable AppKit settings windows with a macOS-style sidebar
+- [BetterShortcuts](https://github.com/rokartur/BetterShortcuts) - global keyboard shortcuts for macOS with a built-in recorder
+- [BetterUpdater](https://github.com/rokartur/BetterUpdater) - automatic updates for macOS apps from GitHub Releases
+
 #### tools
 - [agent](https://github.com/rokartur/agent) - better and simple af possible coding harness
 - [git-runway](https://github.com/rokartur/git-runway) - a local merge queue for parallel coding agents. only passing work reaches main
