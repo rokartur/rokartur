@@ -4,14 +4,14 @@
     "description": "Visual Studio Code, rebuilt in Rust",
     "url": "https://github.com/rokartur/rscode",
     "homepage": "https://rscode.app",
-    "stars": 15065
+    "stars": 15167
   },
   {
     "name": "BetterCmdTab",
     "description": "Free, open-source ⌘Tab window switcher for macOS",
     "url": "https://github.com/rokartur/BetterCmdTab",
     "homepage": "https://bettercmdtab.app",
-    "stars": 973
+    "stars": 974
   },
   {
     "name": "agent",
@@ -36,7 +36,7 @@
   },
   {
     "name": "usagefleet",
-    "description": "",
+    "description": "proxy for multiple ai subs and collector and divider between people",
     "url": "https://github.com/rokartur/usagefleet",
     "homepage": null,
     "stars": 6
