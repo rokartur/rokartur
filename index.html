@@ -3,11 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Artur Rok</title>
+    <title>Artur Rok · macOS apps and developer tools</title>
     <meta
       name="description"
-      content="Independent builder creating focused macOS products, developer tools, and web apps."
+      content="I build small, focused software. Mostly macOS apps that fix one thing the system gets wrong, and developer tools I wanted for myself."
     />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href="https://rokartur.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rokartur.com/" />
+    <meta property="og:title" content="Artur Rok" />
+    <meta
+      property="og:description"
+      content="I build small, focused software. Mostly macOS apps that fix one thing the system gets wrong, and developer tools I wanted for myself."
+    />
+    <meta property="og:image" content="https://rokartur.com/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Artur Rok, macOS apps and developer tools. The Spodek arena in Katowice under the moon, dithered."
+    />
+    <!-- X reads the rest from the og tags. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@rokartur_" />
+    <meta name="twitter:creator" content="@rokartur_" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Artur Rok",
+            "alternateName": "rokartur",
+            "url": "https://rokartur.com/"
+          },
+          {
+            "@type": "ProfilePage",
+            "url": "https://rokartur.com/",
+            "mainEntity": {
+              "@type": "Person",
+              "name": "Artur Rok",
+              "alternateName": "rokartur",
+              "description": "Independent builder of macOS apps and developer tools",
+              "image": "https://avatars.githubusercontent.com/u/79342641",
+              "url": "https://rokartur.com/",
+              "sameAs": [
+                "https://github.com/rokartur",
+                "https://x.com/rokartur_",
+                "https://www.linkedin.com/in/rokartur/"
+              ]
+            }
+          }
+        ]
+      }
+    </script>
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -15,7 +65,22 @@
     <script defer src="/_vx/script.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- For crawlers and browsers that run no scripts. React replaces it. -->
+      <main class="mx-auto hidden max-w-160 space-y-4 p-4 text-sm noscript:block [&_a]:underline">
+        <h1>Artur Rok</h1>
+        <p>Independent builder, Katowice</p>
+        <p>
+          I build small, focused software. Mostly macOS apps that fix one thing the system gets
+          wrong, and developer tools I wanted for myself.
+        </p>
+        <p>
+          <a href="https://github.com/rokartur">GitHub</a>, <a href="https://x.com/rokartur_">X</a>,
+          <a href="https://www.linkedin.com/in/rokartur/">LinkedIn</a>
+        </p>
+        <!-- projects -->
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
