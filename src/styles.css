@@ -1,8 +1,18 @@
 @import "tailwindcss";
 
+@custom-variant thumb {
+  &::-webkit-slider-thumb {
+    @slot;
+  }
+  &::-moz-range-thumb {
+    @slot;
+  }
+}
+
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Geist Pixel", "Geist Mono Variable", ui-monospace, monospace;
   --color-background: #000;
   --color-foreground: #fafafa;
   --color-muted: #262626;
@@ -15,7 +25,19 @@
     color-scheme: dark;
     overflow-x: clip;
   }
+  /* App sets it while the sun is up in Katowice. */
+  html.light {
+    color-scheme: light;
+    --color-background: #fafafa;
+    --color-foreground: #0a0a0a;
+    --color-muted: #e8e8e8;
+    --color-muted-foreground: #5c5c5c;
+    --color-border: rgb(0 0 0 / 0.12);
+  }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased select-none;
+  }
+  canvas {
+    image-rendering: pixelated;
   }
 }

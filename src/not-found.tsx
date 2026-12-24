@@ -1,129 +1,107 @@
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import { CELL, LEVEL_OPACITY, STEP } from "./cell-grid.ts";
-import { playHover, playPress } from "./sound.ts";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { abduction } from "./abduction.ts";
+import { mine } from "./mine.ts";
+import { play } from "./scene.ts";
+import { playNote, playPress } from "./sound.ts";
 
-const BITMAP = [
-  "...............",
-  "..#.#.###.#.#..",
-  "..#.#.#.#.#.#..",
-  "..###.#.#.###..",
-  "....#.#.#...#..",
-  "....#.###...#..",
-  "...............",
+const pages = [
+  {
+    start: abduction,
+    label: "The Spodek arena has flown off with a cat. Press and hold to drop it.",
+    caption: (
+      <>
+        <Path /> has been abducted.
+      </>
+    ),
+    back: "Back home",
+  },
+  {
+    start: mine,
+    label: "A coal mine and a cat in a helmet. Press to walk deeper.",
+    caption: (
+      <>
+        Level <span className="font-pixel text-base/5">404</span>. <Path /> is not down here either.
+      </>
+    ),
+    back: "Back to the surface",
+  },
 ];
-const WIDTH = BITMAP[0].length * STEP - 3;
-const HEIGHT = BITMAP.length * STEP - 3;
-const NOISE_LEVELS = [0, 0, 0, 1, 2];
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-const GLIDE = { type: "spring", stiffness: 520, damping: 38, mass: 0.6 } as const;
-
-type Cell = { col: number; row: number; level: number };
-
-const cells: Cell[] = BITMAP.flatMap((line, row) =>
-  line.split("").map((pixel, col) => ({
-    col,
-    row,
-    level: pixel === "#" ? 4 : NOISE_LEVELS[Math.floor(Math.random() * NOISE_LEVELS.length)],
-  })),
-);
 
 export function NotFound() {
-  const [svgRef, animateCells] = useAnimate<SVGSVGElement>();
-  const reduceMotion = useReducedMotion();
-  const [hovered, setHovered] = useState<Cell | null>(null);
+  const [page] = useState(() => pages[Math.floor(Math.random() * pages.length)]);
+  const [scene] = useState(page.start);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const frozen = useReducedMotion() ?? false;
 
-  function ripple(origin: Cell) {
-    playPress();
-    if (reduceMotion) return;
-    void animateCells(
-      "rect[data-cell]",
-      { scale: [1, 1.7, 1] },
-      {
-        duration: 0.55,
-        ease: EASE_OUT,
-        delay: (index) =>
-          Math.hypot(cells[index].col - origin.col, cells[index].row - origin.row) * 0.028,
-      },
+  useEffect(() => play(canvasRef.current!, scene, frozen), [scene, frozen]);
+
+  function aim(event: PointerEvent) {
+    const canvas = canvasRef.current!;
+    const box = canvas.getBoundingClientRect();
+    const dot = box.width / canvas.width;
+    const [x, y, unit] = scene.frame(canvas.width, canvas.height);
+    scene.aim(
+      ((event.clientX - box.left) / dot - x) / unit,
+      ((box.bottom - event.clientY) / dot - y) / unit,
     );
   }
 
+  function pressAt(event: PointerEvent<HTMLButtonElement>) {
+    // Without the capture a release outside the window would never arrive.
+    event.currentTarget.setPointerCapture(event.pointerId);
+    aim(event);
+    if (event.pointerType === "mouse") scene.press();
+    else scene.release();
+  }
+
+  // A finger has to be down to steer at all, so there it is lifting it that counts as the press.
+  function letGo(event: PointerEvent) {
+    if (event.pointerType === "mouse") scene.release();
+    else scene.press();
+  }
+
+  function pressKey(event: KeyboardEvent) {
+    if (!event.repeat && (event.key === " " || event.key === "Enter")) scene.press();
+  }
+
   return (
-    <main className="grid min-h-dvh place-items-center px-4 py-16">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <svg
-          ref={svgRef}
-          className="block h-auto w-80 max-w-full cursor-pointer overflow-visible fill-foreground"
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          width={WIDTH}
-          height={HEIGHT}
-          role="img"
-          aria-label="404"
-          onPointerLeave={() => setHovered(null)}
+    <main className="flex h-dvh flex-col">
+      <h1 className="sr-only">404, page not found</h1>
+      <button
+        type="button"
+        className="min-h-0 flex-1 touch-pinch-zoom overflow-hidden outline-offset-[-6px] [image-rendering:pixelated] enabled:cursor-crosshair outline-foreground focus-visible:outline-2"
+        aria-label={page.label}
+        disabled={frozen}
+        onPointerMove={aim}
+        onPointerDown={pressAt}
+        onLostPointerCapture={letGo}
+        onKeyDown={pressKey}
+        onKeyUp={scene.release}
+      >
+        <canvas ref={canvasRef} className="size-full" />
+      </button>
+      <div className="mx-auto flex w-full max-w-160 flex-wrap justify-between gap-x-6 gap-y-1 p-4 text-sm">
+        <p>{page.caption}</p>
+        <m.a
+          href="/"
+          className="underline underline-offset-3 transition-colors hover:text-muted-foreground"
+          whileTap={{ scale: 0.97 }}
+          onPointerEnter={() => playNote(0)}
+          onPointerDown={playPress}
         >
-          {cells.map((cell) => (
-            <motion.rect
-              key={`${cell.col}-${cell.row}`}
-              data-cell
-              className="origin-center transform-fill"
-              x={cell.col * STEP}
-              y={cell.row * STEP}
-              width={CELL}
-              height={CELL}
-              rx={2}
-              fillOpacity={LEVEL_OPACITY[cell.level]}
-              initial={{ opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.34, ease: EASE_OUT, delay: (cell.col + cell.row) * 0.012 }}
-              onPointerEnter={() => {
-                setHovered(cell);
-                playHover();
-              }}
-              onPointerDown={() => ripple(cell)}
-            />
-          ))}
-          <AnimatePresence>
-            {hovered && (
-              <motion.rect
-                key="ring"
-                className="pointer-events-none fill-none stroke-foreground"
-                strokeWidth={1.5}
-                width={CELL + 4}
-                height={CELL + 4}
-                rx={4}
-                initial={{ opacity: 0, scale: 0.6, ...ringPosition(hovered) }}
-                animate={{ opacity: 1, scale: 1, ...ringPosition(hovered) }}
-                exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.125 } }}
-                transition={GLIDE}
-              />
-            )}
-          </AnimatePresence>
-        </svg>
-        <motion.div
-          className="flex flex-col items-center gap-4"
-          initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.34, ease: EASE_OUT, delay: 0.2 }}
-        >
-          <p className="max-w-xs text-sm text-muted-foreground">
-            <span className="font-mono text-foreground tabular-nums">0</span> contributions on{" "}
-            <span className="font-mono break-all">{location.pathname}</span>
-          </p>
-          <motion.a
-            href="/"
-            className="inline-flex h-8 items-center rounded-lg bg-muted px-3 text-sm font-medium transition-colors hover:bg-muted/70"
-            whileTap={{ scale: 0.97 }}
-            onPointerEnter={playHover}
-            onPointerDown={playPress}
-          >
-            Back home
-          </motion.a>
-        </motion.div>
+          {page.back}
+        </m.a>
       </div>
     </main>
   );
 }
 
-function ringPosition(cell: Cell) {
-  return { x: cell.col * STEP - 2, y: cell.row * STEP - 2 };
+function Path() {
+  return (
+    <span className="inline-block max-w-[50vw] truncate align-bottom font-mono text-muted-foreground">
+      {location.pathname}
+    </span>
+  );
 }

@@ -1,9 +1,23 @@
-import { AnimatePresence, LayoutGroup, motion, type Variants } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { AnimatePresence, type Variants } from "motion/react";
+import * as m from "motion/react-m";
+import {
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import { MOST_HITS, type Hit } from "./chart.ts";
 import { ContributionGraph } from "./contribution-graph.tsx";
-import pinned from "./pinned.json";
+import { DayStrip } from "./day-strip.tsx";
+import { snapToPixels } from "./dither.ts";
+import groups from "./projects.json";
 import { Signature } from "./signature.tsx";
-import { playHover, playPress } from "./sound.ts";
+import { clockText, isDaylight, katowiceTime, MINUTE } from "./sky.ts";
+import { playNote, playPress } from "./sound.ts";
+import { Spodek } from "./spodek.tsx";
 
 const EASE_ENTER = [0.16, 1, 0.3, 1] as const;
 const GLIDE = { type: "spring", visualDuration: 0.28, bounce: 0 } as const;
@@ -12,7 +26,14 @@ const PRESS = { scale: 0.97 } as const;
 const page: Variants = { show: { transition: { staggerChildren: 0.055 } } };
 const block: Variants = {
   hidden: { opacity: 0, y: 8, filter: "blur(4px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.34, ease: EASE_ENTER } },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.34, ease: EASE_ENTER },
+    // Even a blur of 0px left on the blocks doubles what the GPU does for every scrolled frame.
+    transitionEnd: { filter: "none" },
+  },
 };
 
 const socials = [
@@ -22,197 +43,258 @@ const socials = [
 ];
 
 export function App() {
-  return (
-    <motion.main
-      className="mx-auto max-w-2xl px-4 pb-16"
-      initial="hidden"
-      animate="show"
-      variants={page}
-    >
-      <motion.header
-        variants={block}
-        className="flex items-center justify-between border-b border-border py-4"
-      >
-        <div className="flex items-center gap-x-4">
-          <img
-            src="/avatar.png"
-            alt=""
-            width={36}
-            height={36}
-            className="size-9 rounded-full ring-1 ring-border grayscale"
-          />
-          <div>
-            <h1 className="text-sm font-medium">Artur Rok</h1>
-            <p className="text-xs text-muted-foreground">Independent builder, Katowice</p>
-          </div>
-        </div>
-        <LocalTime />
-      </motion.header>
+  const { width, dot } = useViewport();
+  const { minute: currentMinute, midnight, zone } = useKatowiceTime();
+  const [pickedMinute, setPickedMinute] = useState<number | null>(null);
 
-      <motion.section variants={block} className="mt-8 space-y-4">
+  const live = pickedMinute === null;
+  const minute = pickedMinute ?? currentMinute;
+  const at = midnight + minute * MINUTE;
+  const light = isDaylight(at);
+  const column = Math.min(width - 32, 640);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("light", light);
+    document
+      .querySelector('meta[name="theme-color"]')!
+      .setAttribute("content", light ? "#fafafa" : "#000000");
+  }, [light]);
+
+  return (
+    <m.main className="pb-16" initial="hidden" animate="show" variants={page}>
+      <m.header
+        variants={block}
+        className="mx-auto flex items-center justify-between py-4"
+        style={{ width: column }}
+      >
+        <div>
+          <h1 className="text-sm font-medium">Artur Rok</h1>
+          <p className="text-xs text-muted-foreground">Independent builder, Katowice</p>
+        </div>
+        <LocalTime time={clockText(minute)} zone={zone} live={live} />
+      </m.header>
+
+      <Spodek at={at} width={width} dot={dot} />
+
+      <div className="mx-auto" style={{ width: column }}>
+        <m.section variants={block} aria-label="Time of day" className="mt-4.5">
+          <DayStrip
+            midnight={midnight}
+            minute={minute}
+            live={live}
+            light={light}
+            width={column}
+            onPick={setPickedMinute}
+          />
+        </m.section>
+
+        <Profile light={light} width={width} column={column} dot={dot} />
+      </div>
+    </m.main>
+  );
+}
+
+// Every step of the day slider renders App. None of this shows the time, so none of it renders again.
+const Profile = memo(function Profile({
+  light,
+  width,
+  column,
+  dot,
+}: {
+  light: boolean;
+  width: number;
+  column: number;
+  dot: number;
+}) {
+  const [hits, setHits] = useState<Hit[]>([]);
+
+  function hitWith(paw: number, at = performance.now()) {
+    setHits((hits) => [...hits.slice(1 - MOST_HITS), { paw, at }]);
+  }
+
+  function hoverLink(index: number) {
+    playNote(index);
+    hitWith(index % 2);
+  }
+
+  return (
+    <>
+      <m.section variants={block} className="mt-10 space-y-4">
         <p className="text-sm text-balance">
-          I build small, focused software. Mostly <Code>macOS apps</Code> that fix one thing the
-          system gets wrong, and <Code>developer tools</Code> I wanted for myself.
+          I build small, focused software. Mostly <Pixel>macOS apps</Pixel> that fix one thing the
+          system gets wrong, and <Pixel>developer tools</Pixel> I wanted for myself.
           <br />
           <br />
           Almost mastered TypeScript, learning something new every week. Not a fan of Next.js.
         </p>
-        <Signature delay={0.4} />
-        <nav aria-label="Social links" className="flex flex-wrap items-center gap-2">
-          {socials.map((social) => (
-            <motion.a
+        <nav aria-label="Social links" className="flex flex-wrap items-center gap-x-6">
+          {socials.map((social, index) => (
+            <m.a
               key={social.label}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-muted px-3 text-sm font-medium transition-colors hover:bg-muted/70"
+              className="inline-flex h-8 items-center gap-2 text-sm transition-colors hover:text-muted-foreground"
               whileTap={PRESS}
-              onPointerEnter={playHover}
+              onPointerEnter={() => hoverLink(index)}
               onPointerDown={playPress}
             >
               {social.icon}
               {social.label}
-            </motion.a>
+            </m.a>
           ))}
         </nav>
-      </motion.section>
+      </m.section>
 
-      <motion.section variants={block} aria-label="GitHub contributions" className="mt-12">
-        <ContributionGraph />
-      </motion.section>
+      <m.section variants={block} aria-label="GitHub contributions" className="mt-12">
+        <ContributionGraph light={light} width={column} dot={dot} hits={hits} onHit={hitWith} />
+      </m.section>
 
-      <motion.section variants={block} aria-label="Projects" className="mt-12">
-        <ProjectList />
-      </motion.section>
-    </motion.main>
+      <m.section variants={block} aria-label="Projects" className="mt-12">
+        <ProjectList iconDot={width < 640 ? snapToPixels(1) : dot} onHover={hoverLink} />
+      </m.section>
+
+      <Signature />
+    </>
   );
-}
-
-// Same rule as scripts/github-data.mjs: a bare host is not a usable link.
-function homepageHref(homepage: string | null) {
-  if (!homepage) return null;
-  if (/^[a-z][a-z\d+.-]*:/i.test(homepage)) return homepage;
-  if (homepage.startsWith("//")) return `https:${homepage}`;
-  return `https://${homepage}`;
-}
-
-function ProjectList() {
-  const [hovered, setHovered] = useState<string | null>(null);
-
-  return (
-    <LayoutGroup>
-      <ul className="flex flex-col gap-4" onPointerLeave={() => setHovered(null)}>
-        {pinned.map((project) => (
-          <li
-            key={project.name}
-            className="relative isolate flex items-center gap-4 rounded-lg border border-border px-4 py-3 text-sm"
-            onPointerEnter={() => {
-              setHovered(project.name);
-              playHover();
-            }}
-          >
-            {hovered === project.name && (
-              <motion.span
-                layoutId="project-highlight"
-                className="absolute inset-0 -z-10 rounded-lg bg-muted/50"
-                transition={GLIDE}
-              />
-            )}
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <h2 className="leading-snug font-medium">{project.name}</h2>
-              <p className="line-clamp-2 text-muted-foreground">{project.description}</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <motion.a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.name} on GitHub, ${project.stars} stars`}
-                className="inline-flex h-7 items-center gap-1 rounded-lg bg-muted px-2 transition-colors hover:bg-muted/70"
-                whileTap={PRESS}
-                onPointerDown={playPress}
-              >
-                <span className="font-mono text-xs tabular-nums">{project.stars}</span>
-                <GitHubIcon />
-              </motion.a>
-              <HomepageLink name={project.name} homepage={project.homepage} />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </LayoutGroup>
-  );
-}
-
-function HomepageLink({ name, homepage }: { name: string; homepage: string | null }) {
-  const href = homepageHref(homepage);
-  if (!href) return null;
-
-  return (
-    <motion.a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${name} website`}
-      className="group inline-flex size-7 items-center justify-center rounded-lg bg-muted transition-colors hover:bg-muted/70"
-      whileTap={PRESS}
-      onPointerDown={playPress}
-    >
-      <ArrowIcon />
-    </motion.a>
-  );
-}
-
-const warsawTime = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Europe/Warsaw",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZoneName: "short",
 });
 
-function LocalTime() {
-  const [now, setNow] = useState(() => new Date());
+// The width leaves out the scrollbar. Browser zoom fires resize too, and changes the dot.
+function useViewport() {
+  const width = useSyncExternalStore(onResize, () => document.documentElement.clientWidth);
+  const dot = useSyncExternalStore(onResize, () => snapToPixels(2));
+  return { width, dot };
+}
 
+function onResize(notify: () => void) {
+  addEventListener("resize", notify);
+  return () => removeEventListener("resize", notify);
+}
+
+function useKatowiceTime() {
+  const [now, setNow] = useState(wholeMinute);
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 1000);
+    const timer = setInterval(() => setNow(wholeMinute), 1000);
     return () => clearInterval(timer);
   }, []);
+  return useMemo(() => katowiceTime(now), [now]);
+}
 
-  const parts = warsawTime.formatToParts(now);
-  const time = parts
-    .filter((part) => part.type !== "timeZoneName" && part.type !== "literal")
-    .map((part) => part.value)
-    .join(":");
-  const zone = parts.find((part) => part.type === "timeZoneName")?.value;
+function wholeMinute() {
+  return Math.floor(Date.now() / MINUTE) * MINUTE;
+}
+
+const starCount = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+
+// 96 by 96 dots, clear outside the shape. A project without a file here gets no picture.
+const icons = import.meta.glob<string>("./icons/*.png", { eager: true, import: "default" });
+
+function ProjectList({ iconDot, onHover }: { iconDot: number; onHover: (index: number) => void }) {
+  const iconSize = 96 * iconDot;
 
   return (
+    <div className="space-y-8 text-sm">
+      {groups.map((group) => (
+        <section key={group.name}>
+          <h2 className="mb-2.5 font-mono text-xs text-muted-foreground">{group.name}</h2>
+          <ul className="grid gap-x-7 gap-y-4.5 sm:grid-cols-2 sm:has-[img]:grid-cols-3 sm:has-[img]:gap-x-5">
+            {group.projects.map((project, index) => {
+              const icon = icons[`./icons/${project.name}.png`];
+              return (
+                <li
+                  key={project.name}
+                  className="relative flex items-center gap-x-4 sm:block"
+                  onPointerEnter={() => onHover(index)}
+                >
+                  {icon && (
+                    <img
+                      src={icon}
+                      alt=""
+                      className="max-w-none [image-rendering:pixelated] sm:mb-3"
+                      style={{ width: iconSize, height: iconSize }}
+                    />
+                  )}
+                  <div className="flex-1">
+                    <div className="flex items-center gap-x-1.5">
+                      <h3 className="flex-1 font-medium">
+                        {/* No whileTap: a transform here would shrink the ::after that covers the tile. */}
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline-offset-3 after:absolute after:inset-0 hover:underline"
+                          onPointerDown={playPress}
+                        >
+                          {project.name}
+                        </a>
+                      </h3>
+                      {project.stars > 0 && (
+                        <p className="flex items-center gap-x-1 font-pixel text-base/4">
+                          {starCount.format(project.stars).toLowerCase()}
+                          <StarIcon />
+                          <span className="sr-only">stars</span>
+                        </p>
+                      )}
+                      {project.homepage && (
+                        <m.a
+                          href={project.homepage}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.name} website`}
+                          className="group relative -m-1 p-1 text-muted-foreground transition-colors hover:text-foreground"
+                          whileTap={PRESS}
+                          onPointerDown={playPress}
+                        >
+                          <ArrowIcon />
+                        </m.a>
+                      )}
+                    </div>
+                    <p className="text-pretty text-muted-foreground">{project.description}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function LocalTime({ time, zone, live }: { time: string; zone: string; live: boolean }) {
+  return (
     <p
-      aria-label={`Local time in Katowice: ${time} ${zone}`}
-      className="flex items-baseline gap-1.5 font-mono text-xs text-muted-foreground tabular-nums"
+      aria-label={`${live ? "Local time" : "Time shown"} in Katowice: ${time} ${zone}`}
+      className="flex items-baseline gap-1.5 font-mono text-xs text-muted-foreground"
     >
-      <span aria-hidden="true" className="flex overflow-hidden text-foreground">
-        {time.split("").map((char, index) => (
-          <AnimatePresence key={index} mode="popLayout" initial={false}>
-            <motion.span
-              key={char}
-              initial={{ y: "100%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "-100%", opacity: 0 }}
-              transition={GLIDE}
-            >
-              {char}
-            </motion.span>
-          </AnimatePresence>
-        ))}
+      <span
+        aria-hidden="true"
+        className="flex overflow-hidden font-pixel text-[1.375rem] leading-none text-foreground"
+      >
+        {live
+          ? time.split("").map((char, index) => (
+              <AnimatePresence key={index} mode="popLayout" initial={false}>
+                <m.span
+                  key={char}
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: "-100%", opacity: 0 }}
+                  transition={GLIDE}
+                >
+                  {char}
+                </m.span>
+              </AnimatePresence>
+            ))
+          : time}
       </span>
       <span aria-hidden="true">{zone}</span>
     </p>
   );
 }
 
-function Code({ children }: { children: ReactNode }) {
+function Pixel({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.8125rem]">{children}</span>
+    <strong className="font-pixel text-base/4 font-bold [word-spacing:-0.125em]">{children}</strong>
   );
 }
 
@@ -236,6 +318,19 @@ function LinkedInIcon() {
   return (
     <svg className="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+function StarIcon() {
+  return (
+    <svg
+      className="size-2.75 fill-current"
+      viewBox="0 0 9 9"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path d="M4 0h1v2h1v1h3v1h-1v1h-1v2h1v2h-1v-1h-1v-1h-3v1h-1v1h-1v-2h1v-2h-1v-1h-1v-1h3v-1h1z" />
     </svg>
   );
 }

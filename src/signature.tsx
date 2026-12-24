@@ -1,4 +1,6 @@
-import { motion } from "motion/react";
+import { useInView } from "motion/react";
+import * as m from "motion/react-m";
+import { useRef } from "react";
 
 const EASE_WRITE = [0.77, 0, 0.175, 1] as const;
 
@@ -46,9 +48,12 @@ const strokes = [
   { width: 16, delay: 1.14, duration: 0.32, d: "M 352 66 C 414 57 515 30 633 8" },
 ];
 
-export function Signature({ delay }: { delay: number }) {
+export function Signature() {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const seen = useInView(svgRef, { once: true, amount: 1 });
+
   return (
-    <svg className="h-auto w-40" viewBox="0 0 638 195" aria-hidden="true">
+    <svg ref={svgRef} className="mt-10 h-auto w-40" viewBox="0 0 638 195" aria-hidden="true">
       <defs>
         <mask
           id="signature-shape"
@@ -64,7 +69,7 @@ export function Signature({ delay }: { delay: number }) {
         <mask id="signature-write" maskUnits="userSpaceOnUse" x="0" y="0" width="638" height="195">
           <g mask="url(#signature-shape)">
             {strokes.map((stroke) => (
-              <motion.path
+              <m.path
                 key={stroke.d}
                 d={stroke.d}
                 fill="none"
@@ -73,14 +78,14 @@ export function Signature({ delay }: { delay: number }) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
+                animate={seen ? { pathLength: 1, opacity: 1 } : undefined}
                 transition={{
                   pathLength: {
-                    delay: delay + stroke.delay,
+                    delay: stroke.delay,
                     duration: stroke.duration,
                     ease: EASE_WRITE,
                   },
-                  opacity: { delay: delay + stroke.delay, duration: 0.01 },
+                  opacity: { delay: stroke.delay, duration: 0.01 },
                 }}
               />
             ))}
