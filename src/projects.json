@@ -1,0 +1,115 @@
+[
+  {
+    "name": "apps",
+    "projects": [
+      {
+        "name": "RSCode",
+        "description": "Visual Studio Code, rebuilt in Rust",
+        "url": "https://github.com/rokartur/rscode",
+        "homepage": "https://rscode.app",
+        "stars": 15375
+      },
+      {
+        "name": "BetterAudio",
+        "description": "per-app volume, EQ, and device routing for macOS",
+        "url": "https://github.com/rokartur/BetterAudio",
+        "homepage": "https://betteraudio.pro",
+        "stars": 508
+      },
+      {
+        "name": "BetterCmdTab",
+        "description": "a ⌘Tab replacement with search, live window previews, browser tabs, and tiling",
+        "url": "https://github.com/rokartur/BetterCmdTab",
+        "homepage": "https://bettercmdtab.app",
+        "stars": 974
+      }
+    ]
+  },
+  {
+    "name": "packages/libraries",
+    "projects": [
+      {
+        "name": "BetterPermissions",
+        "description": "request macOS permissions and watch for changes in Swift",
+        "url": "https://github.com/rokartur/BetterPermissions",
+        "homepage": null,
+        "stars": 4
+      },
+      {
+        "name": "BetterSettings",
+        "description": "searchable AppKit settings windows with a macOS-style sidebar",
+        "url": "https://github.com/rokartur/BetterSettings",
+        "homepage": null,
+        "stars": 5
+      },
+      {
+        "name": "BetterShortcuts",
+        "description": "global keyboard shortcuts for macOS with a built-in recorder",
+        "url": "https://github.com/rokartur/BetterShortcuts",
+        "homepage": null,
+        "stars": 0
+      },
+      {
+        "name": "BetterUpdater",
+        "description": "automatic updates for macOS apps from GitHub Releases",
+        "url": "https://github.com/rokartur/BetterUpdater",
+        "homepage": null,
+        "stars": 1
+      }
+    ]
+  },
+  {
+    "name": "tools",
+    "projects": [
+      {
+        "name": "agent",
+        "description": "better and simple af possible coding harness",
+        "url": "https://github.com/rokartur/agent",
+        "homepage": "https://agent.rokartur.com",
+        "stars": 27
+      },
+      {
+        "name": "git-runway",
+        "description": "a local merge queue for parallel coding agents. only passing work reaches main",
+        "url": "https://github.com/rokartur/git-runway",
+        "homepage": null,
+        "stars": 8
+      },
+      {
+        "name": "usagefleet",
+        "description": "proxy for multiple claude/gpt/grok subs and collector and divider between people",
+        "url": "https://github.com/rokartur/usagefleet",
+        "homepage": null,
+        "stars": 6
+      },
+      {
+        "name": "dockwatch",
+        "description": "better lazydocker alternative",
+        "url": "https://github.com/rokartur/dockwatch",
+        "homepage": null,
+        "stars": 4
+      },
+      {
+        "name": "cleaner",
+        "description": "good uninstaller in TUI for macos and linux",
+        "url": "https://github.com/rokartur/cleaner",
+        "homepage": null,
+        "stars": 14
+      },
+      {
+        "name": "xcstrings-editor",
+        "description": "a web editor for .xcstrings files, with optional local translation through Ollama",
+        "url": "https://github.com/rokartur/xcstrings-editor",
+        "homepage": "http://xcstrings.rokartur.com",
+        "stars": 8
+      },
+      {
+        "name": "pagedrop",
+        "description": "publish a static html page and get a link back. one Bun file, one token",
+        "url": "https://github.com/rokartur/pagedrop",
+        "homepage": null,
+        "stars": 0
+      }
+    ]
+  }
+]

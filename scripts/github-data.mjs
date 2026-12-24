@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 // GitHub lets a homepage be a bare host (`rscode.app`). A link needs a protocol.
 function normalizeHomepage(homepage) {
@@ -9,9 +9,21 @@ function normalizeHomepage(homepage) {
   return `https://${homepage}`;
 }
 
+// README.md decides what the site lists: "#### group", then "- [repo name](link) - description".
+const groups = [];
+for (const line of readFileSync(new URL("../README.md", import.meta.url), "utf8").split("\n")) {
+  const heading = line.match(/^#### (.+)$/);
+  if (heading) groups.push({ name: heading[1], projects: [] });
+  if (line.startsWith("- ")) {
+    const [, name, description] = line.match(/^- \[(.+?)\]\(.+?\) - (.+)$/);
+    groups.at(-1).projects.push({ name, description: description.replaceAll("`", "") });
+  }
+}
+const projects = groups.flatMap((group) => group.projects);
+
 const query = `{user(login:"rokartur"){
   contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}
-  pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name description url homepageUrl stargazerCount}}}
+  ${projects.map((project, i) => `p${i}:repository(name:${JSON.stringify(project.name)}){url homepageUrl stargazerCount}`).join("\n  ")}
 }}`;
 const user = JSON.parse(
   execFileSync("gh", ["api", "graphql", "-f", `query=${query}`, "--jq", ".data.user"], {
@@ -20,18 +32,17 @@ const user = JSON.parse(
 );
 const calendar = user.contributionsCollection.contributionCalendar;
 
-const pinned = user.pinnedItems.nodes.map((repo) => ({
-  name: repo.name,
-  description: repo.description ?? "",
-  url: repo.url,
-  homepage: normalizeHomepage(repo.homepageUrl) || null,
-  stars: repo.stargazerCount,
-}));
+projects.forEach((project, i) => {
+  const repo = user[`p${i}`];
+  project.url = repo.url;
+  project.homepage = normalizeHomepage(repo.homepageUrl) || null;
+  project.stars = repo.stargazerCount;
+});
 writeFileSync(
-  new URL("../src/pinned.json", import.meta.url),
-  `${JSON.stringify(pinned, null, 2)}\n`,
+  new URL("../src/projects.json", import.meta.url),
+  `${JSON.stringify(groups, null, 2)}\n`,
 );
-console.log(`${pinned.length} pinned repos: ${pinned.map((repo) => repo.name).join(", ")}`);
+console.log(`${projects.length} projects: ${projects.map((project) => project.name).join(", ")}`);
 const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
 
 const weeks = calendar.weeks.map((week) =>
