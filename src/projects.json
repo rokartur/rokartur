@@ -7,7 +7,7 @@
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 16101
+        "stars": 16155
       },
       {
         "name": "BetterAudio",
@@ -71,7 +71,7 @@
       {
         "name": "git-runway",
         "description": "a local merge queue for parallel coding agents. only passing work reaches main",
-        "url": "https://github.com/rokartur/git-runway",
+        "url": "https://github.com/rokartur/git-airfield",
         "homepage": null,
         "stars": 8
       },
