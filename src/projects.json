@@ -7,7 +7,7 @@
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 16197
+        "stars": 16247
       },
       {
         "name": "BetterAudio",
@@ -21,7 +21,7 @@
         "description": "a ⌘Tab replacement with search, live window previews, browser tabs, and tiling",
         "url": "https://github.com/rokartur/BetterCmdTab",
         "homepage": "https://bettercmdtab.app",
-        "stars": 978
+        "stars": 979
       }
     ]
   },
@@ -69,8 +69,8 @@
         "stars": 28
       },
       {
-        "name": "git-runway",
-        "description": "a local merge queue for parallel coding agents. only passing work reaches main",
+        "name": "git-airfield",
+        "description": "copy-on-write git worktrees and a local merge queue for parallel coding agents. only passing work reaches main",
         "url": "https://github.com/rokartur/git-airfield",
         "homepage": null,
         "stars": 8
