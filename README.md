@@ -15,7 +15,7 @@ checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I gues
 
 #### tools
 - [agent](https://github.com/rokartur/agent) - better and simple af possible coding harness
-- [git-runway](https://github.com/rokartur/git-runway) - a local merge queue for parallel coding agents. only passing work reaches main
+- [git-airfield](https://github.com/rokartur/git-airfield) - copy-on-write git worktrees and a local merge queue for parallel coding agents. only passing work reaches main
 - [usagefleet](https://github.com/rokartur/usagefleet) - proxy for multiple claude/gpt/grok subs and collector and divider between people
 - [dockwatch](https://github.com/rokartur/dockwatch) - better lazydocker alternative
 - [cleaner](https://github.com/rokartur/cleaner) - good uninstaller in TUI for macos and linux
