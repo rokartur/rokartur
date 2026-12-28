@@ -7,7 +7,7 @@
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 16584
+        "stars": 16645
       },
       {
         "name": "BetterAudio",
@@ -73,7 +73,7 @@
         "description": "copy-on-write git worktrees and a local merge queue for parallel coding agents. only passing work reaches main",
         "url": "https://github.com/rokartur/git-airfield",
         "homepage": null,
-        "stars": 8
+        "stars": 9
       },
       {
         "name": "usagefleet",
@@ -94,7 +94,7 @@
         "description": "good uninstaller in TUI for macos and linux",
         "url": "https://github.com/rokartur/cleaner",
         "homepage": null,
-        "stars": 14
+        "stars": 15
       },
       {
         "name": "xcstrings-editor",
