@@ -3,10 +3,10 @@ learning new technologies (hate nextjs)
 checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I guess](https://rokartur.com/)
 
 #### apps
+- [Agent](https://github.com/rokartur/agent) - better and simple af possible coding harness
 - [RSCode](https://github.com/rokartur/rscode) - Visual Studio Code, rebuilt in Rust
 - [BetterAudio](https://betteraudio.pro/) - per-app volume, EQ, and device routing for macOS
 - [BetterCmdTab](https://bettercmdtab.app/) - a ⌘Tab replacement with search, live window previews, browser tabs, and tiling
-- [Agent](https://github.com/rokartur/agent) - better and simple af possible coding harness
 
 #### tools
 - [git-airfield](https://github.com/rokartur/git-airfield) - copy-on-write git worktrees and a local merge queue for parallel coding agents. only passing work reaches main
