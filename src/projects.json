@@ -3,11 +3,18 @@
     "name": "apps",
     "projects": [
       {
+        "name": "Agent",
+        "description": "better and simple af possible coding harness",
+        "url": "https://github.com/rokartur/agent",
+        "homepage": "https://agent.rokartur.com",
+        "stars": 30
+      },
+      {
         "name": "RSCode",
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 16847
+        "stars": 16908
       },
       {
         "name": "BetterAudio",
@@ -26,48 +33,8 @@
     ]
   },
   {
-    "name": "packages/libraries",
-    "projects": [
-      {
-        "name": "BetterPermissions",
-        "description": "request macOS permissions and watch for changes in Swift",
-        "url": "https://github.com/rokartur/BetterPermissions",
-        "homepage": null,
-        "stars": 4
-      },
-      {
-        "name": "BetterSettings",
-        "description": "searchable AppKit settings windows with a macOS-style sidebar",
-        "url": "https://github.com/rokartur/BetterSettings",
-        "homepage": null,
-        "stars": 5
-      },
-      {
-        "name": "BetterShortcuts",
-        "description": "global keyboard shortcuts for macOS with a built-in recorder",
-        "url": "https://github.com/rokartur/BetterShortcuts",
-        "homepage": null,
-        "stars": 0
-      },
-      {
-        "name": "BetterUpdater",
-        "description": "automatic updates for macOS apps from GitHub Releases",
-        "url": "https://github.com/rokartur/BetterUpdater",
-        "homepage": null,
-        "stars": 1
-      }
-    ]
-  },
-  {
     "name": "tools",
     "projects": [
-      {
-        "name": "agent",
-        "description": "better and simple af possible coding harness",
-        "url": "https://github.com/rokartur/agent",
-        "homepage": "https://agent.rokartur.com",
-        "stars": 30
-      },
       {
         "name": "git-airfield",
         "description": "copy-on-write git worktrees and a local merge queue for parallel coding agents. only passing work reaches main",
@@ -102,13 +69,39 @@
         "url": "https://github.com/rokartur/xcstrings-editor",
         "homepage": "http://xcstrings.rokartur.com",
         "stars": 8
+      }
+    ]
+  },
+  {
+    "name": "packages/libraries",
+    "projects": [
+      {
+        "name": "BetterPermissions",
+        "description": "request macOS permissions and watch for changes in Swift",
+        "url": "https://github.com/rokartur/BetterPermissions",
+        "homepage": null,
+        "stars": 4
       },
       {
-        "name": "pagedrop",
-        "description": "publish a static html page and get a link back. one Bun file, one token",
-        "url": "https://github.com/rokartur/pagedrop",
+        "name": "BetterSettings",
+        "description": "searchable AppKit settings windows with a macOS-style sidebar",
+        "url": "https://github.com/rokartur/BetterSettings",
+        "homepage": null,
+        "stars": 5
+      },
+      {
+        "name": "BetterShortcuts",
+        "description": "global keyboard shortcuts for macOS with a built-in recorder",
+        "url": "https://github.com/rokartur/BetterShortcuts",
         "homepage": null,
         "stars": 0
+      },
+      {
+        "name": "BetterUpdater",
+        "description": "automatic updates for macOS apps from GitHub Releases",
+        "url": "https://github.com/rokartur/BetterUpdater",
+        "homepage": null,
+        "stars": 1
       }
     ]
   }
