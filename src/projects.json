@@ -14,21 +14,21 @@
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 16983
+        "stars": 17049
       },
       {
         "name": "BetterAudio",
         "description": "per-app volume, EQ, and device routing for macOS",
-        "url": "https://github.com/rokartur/BetterAudio",
+        "url": "https://github.com/rokartur/betteraudio",
         "homepage": "https://betteraudio.pro",
         "stars": 509
       },
       {
         "name": "BetterCmdTab",
         "description": "a ⌘Tab replacement with search, live window previews, browser tabs, and tiling",
-        "url": "https://github.com/rokartur/BetterCmdTab",
+        "url": "https://github.com/rokartur/bettercmdtab",
         "homepage": "https://bettercmdtab.app",
-        "stars": 982
+        "stars": 983
       }
     ]
   },
@@ -44,7 +44,7 @@
       },
       {
         "name": "usagefleet",
-        "description": "proxy for multiple claude/gpt/grok subs and collector and divider between people",
+        "description": "proxy for multiple ai subs and collector and divider between people",
         "url": "https://github.com/rokartur/usagefleet",
         "homepage": null,
         "stars": 6
@@ -80,7 +80,7 @@
         "description": "request macOS permissions and watch for changes in Swift",
         "url": "https://github.com/rokartur/BetterPermissions",
         "homepage": null,
-        "stars": 4
+        "stars": 5
       },
       {
         "name": "BetterSettings",
@@ -94,14 +94,14 @@
         "description": "global keyboard shortcuts for macOS with a built-in recorder",
         "url": "https://github.com/rokartur/BetterShortcuts",
         "homepage": null,
-        "stars": 0
+        "stars": 1
       },
       {
         "name": "BetterUpdater",
         "description": "automatic updates for macOS apps from GitHub Releases",
         "url": "https://github.com/rokartur/BetterUpdater",
         "homepage": null,
-        "stars": 1
+        "stars": 2
       }
     ]
   }
