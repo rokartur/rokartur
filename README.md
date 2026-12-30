@@ -10,7 +10,7 @@ checkout my [linkedin](https://www.linkedin.com/in/rokartur/) or [my site I gues
 
 #### tools
 - [git-airfield](https://github.com/rokartur/git-airfield) - copy-on-write git worktrees and a local merge queue for parallel coding agents. only passing work reaches main
-- [usagefleet](https://github.com/rokartur/usagefleet) - proxy for multiple claude/gpt/grok subs and collector and divider between people
+- [usagefleet](https://github.com/rokartur/usagefleet) - proxy for multiple ai subs and collector and divider between people
 - [dockwatch](https://github.com/rokartur/dockwatch) - better lazydocker alternative
 - [cleaner](https://github.com/rokartur/cleaner) - good uninstaller in TUI for macos and linux
 - [xcstrings-editor](https://github.com/rokartur/xcstrings-editor) - a web editor for `.xcstrings` files, with optional local translation through Ollama
