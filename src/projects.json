@@ -7,14 +7,14 @@
         "description": "better and simple af possible coding harness",
         "url": "https://github.com/rokartur/agent",
         "homepage": "https://agent.rokartur.com",
-        "stars": 30
+        "stars": 31
       },
       {
         "name": "RSCode",
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 16944
+        "stars": 16983
       },
       {
         "name": "BetterAudio",
@@ -61,7 +61,7 @@
         "description": "good uninstaller in TUI for macos and linux",
         "url": "https://github.com/rokartur/cleaner",
         "homepage": null,
-        "stars": 15
+        "stars": 16
       },
       {
         "name": "xcstrings-editor",
