@@ -14,7 +14,7 @@
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 17140
+        "stars": 17186
       },
       {
         "name": "BetterAudio",
@@ -28,7 +28,7 @@
         "description": "a ⌘Tab replacement with search, live window previews, browser tabs, and tiling",
         "url": "https://github.com/rokartur/bettercmdtab",
         "homepage": "https://bettercmdtab.app",
-        "stars": 984
+        "stars": 985
       }
     ]
   },
