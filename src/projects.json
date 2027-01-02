@@ -14,21 +14,21 @@
         "description": "Visual Studio Code, rebuilt in Rust",
         "url": "https://github.com/rokartur/rscode",
         "homepage": "https://rscode.app",
-        "stars": 17408
+        "stars": 17434
       },
       {
         "name": "BetterAudio",
         "description": "per-app volume, EQ, and device routing for macOS",
         "url": "https://github.com/rokartur/betteraudio",
         "homepage": "https://betteraudio.pro",
-        "stars": 509
+        "stars": 510
       },
       {
         "name": "BetterCmdTab",
         "description": "a ⌘Tab replacement with search, live window previews, browser tabs, and tiling",
         "url": "https://github.com/rokartur/bettercmdtab",
         "homepage": "https://bettercmdtab.app",
-        "stars": 987
+        "stars": 988
       }
     ]
   },
